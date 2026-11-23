@@ -1,0 +1,8 @@
+node_modules
+out
+
+.env
+.env.*
+
+bun.lock
+package-lock.json

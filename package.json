@@ -1,0 +1,14 @@
+{
+  "name": "webflyer",
+  "description": "Create fast web applications",
+  "version": "0.0.1",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sinuhedev/webflyer.git"
+  }
+}
