@@ -3,7 +3,6 @@
 Create fast web applications
 
 ```sh
-npx webflyer@latest
 bun x webflyer@latest
 ```
 
