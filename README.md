@@ -1,13 +1,8 @@
-# webflyer
+# webflyer 
 
-Create fast web applications
+To start:
 
 ```sh
-bun x webflyer@latest
+bun i
+bun dev
 ```
-
-### links
-
-[github.com/sinuhedev/webflyer](https://github.com/sinuhedev/webflyer)
-
-[npmjs.com/package/webflyer](https://www.npmjs.com/package/webflyer)
