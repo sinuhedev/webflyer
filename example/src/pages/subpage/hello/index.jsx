@@ -1,3 +1,3 @@
-export default function EnvPage() {
-  return <h1>EnvPage</h1>
+export default function HelloPage() {
+  return <h1>HelloPage</h1>
 }

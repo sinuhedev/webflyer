@@ -1,3 +1,3 @@
-export default function EnvPage() {
-  return <h1>EnvPage</h1>
+export default function MockeapiPage() {
+  return <h1>MockeapiPage</h1>
 }

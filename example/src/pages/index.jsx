@@ -18,7 +18,7 @@ export function resolvePage(hash = window.location.hash) {
   const [pathname] = hash.split('?')
 
   const normalizeHash = ['', '#/'].includes(pathname) ? '#/home' : pathname
-  const path = normalizeHash.substring(2).split('/').filter(Boolean)
+  const path = normalizeHash.substring(2).split('/').filter(Boolean).join('/')
 
   return routes[path] ?? routes.notFound
 }
