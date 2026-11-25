@@ -94,7 +94,3 @@ export function computed(fn) {
   })
   return out
 }
-
-globalThis.signal = signal
-globalThis.computed = computed
-globalThis.effect = effect

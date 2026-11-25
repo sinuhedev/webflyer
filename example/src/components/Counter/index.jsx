@@ -1,3 +1,5 @@
+import { signal } from 'webflyer'
+
 export default function Counter() {
   const count = signal(0)
 

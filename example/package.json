@@ -1,0 +1,19 @@
+{
+  "name": "example",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "BUN_ENV=development bun web.js",
+    "page": "webflyer page",
+    "component": "webflyer component",
+    "build:dev": "BUN_ENV=development bun web.js build",
+    "build:prod": "BUN_ENV=production bun web.js build",
+    "test": "bun test",
+    "test:name": "bun test --test-name-pattern",
+    "test:coverage": "bun test --coverage"
+  },
+  "dependencies": {
+    "webflyer": "file:../"
+  }
+}

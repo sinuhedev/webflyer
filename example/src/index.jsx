@@ -1,4 +1,4 @@
-import '../lib/index.js'
+import { effect } from 'webflyer'
 import Pages from './pages/index.jsx'
 
 const rerender = effect(() => {

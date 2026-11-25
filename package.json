@@ -7,12 +7,20 @@
   "publishConfig": {
     "access": "public"
   },
+  "author": {
+    "name": "Sinuhe Maceda",
+    "email": "sinuhe.dev@gmail.com",
+    "url": "https://sinuhe.dev"
+  },
+  "bin": {
+    "webflyer": "src/bin.js"
+  },
+  "exports": {
+    ".": "./src/lib/index.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sinuhedev/webflyer.git"
   },
-  "scripts": {
-    "dev": "bun run web.js",
-    "build": "bun build ./src/index.html --outdir=out"
-  }
+  "scripts": {}
 }
