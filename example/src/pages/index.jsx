@@ -1,9 +1,17 @@
 import { lazy } from 'webflyer'
-import NotFound from './not-found.jsx'
 
 const routes = {
   home: lazy(() => import('./home/index.jsx')),
-  about: lazy(() => import('./about/index.jsx'))
+  env: lazy(() => import('./env/index.jsx')),
+  icons: lazy(() => import('./icons/index.jsx')),
+  images: lazy(() => import('./images/index.jsx')),
+  mockapi: lazy(() => import('./mockapi/index.jsx')),
+  'my-context': lazy(() => import('./my-context/index.jsx')),
+  'search-params': lazy(() => import('./search-params/index.jsx')),
+  'subpage/hello': lazy(() => import('./subpage/hello/index.jsx')),
+  translate: lazy(() => import('./translate/index.jsx')),
+  'view-transition': lazy(() => import('./view-transition/index.jsx')),
+  notFound: lazy(() => import(`./not-found.jsx`))
 }
 
 export function resolvePage(hash = window.location.hash) {
@@ -12,7 +20,7 @@ export function resolvePage(hash = window.location.hash) {
   const normalizeHash = ['', '#/'].includes(pathname) ? '#/home' : pathname
   const path = normalizeHash.substring(2).split('/').filter(Boolean)
 
-  return routes[path] ?? NotFound
+  return routes[path] ?? routes.notFound
 }
 
 export default function Pages() {
@@ -20,10 +28,51 @@ export default function Pages() {
 
   return (
     <>
-      <nav>
-        <a href="#/">Inicio</a> | <a href="#/about">Acerca</a> |
-        <a href="#/not-found">Not Found</a>
-      </nav>
+      <header style="display: flex; gap: 20px; margin: 20px "></header>
+
+      <aside class="m-2">
+        <a href="/" class="mr-2">
+          /
+        </a>
+        <a href="#/" class="mr-2">
+          /home
+        </a>
+        <a href="#/env" class="mr-2">
+          /env
+        </a>
+        <a href="#/my-context" class="mr-2">
+          /my-context
+        </a>
+        <a href="#/mockapi" class="mr-2">
+          /mockapi
+        </a>
+        <a
+          href="#/search-params"
+          value={{ id: 1, user: 'Sinuhe' }}
+          class="mr-2"
+        >
+          /search-params
+        </a>
+        <a href="#/subpage/hello" class="mr-2">
+          /subpage/hello
+        </a>
+        <a href="#/translate" class="mr-2">
+          /translate
+        </a>
+        <a href="#/view-transition" class="mr-2">
+          /view-transition
+        </a>
+        <a href="#/images" class="mr-2">
+          /images
+        </a>
+        <a href="#/icons" class="mr-2">
+          /icons
+        </a>
+        <a href="#/not-found" class="mr-2">
+          Not Found
+        </a>
+      </aside>
+
       <Page />
     </>
   )
