@@ -15,17 +15,29 @@ const routes = {
   notFound: lazy(() => import(`./not-found.jsx`))
 }
 
-export function resolvePage(hash = window.location.hash) {
+function getPath(hash = window.location.hash) {
   const [pathname] = hash.split('?')
+  return ['', '#/'].includes(pathname) ? '#/home' : pathname
+}
 
-  const normalizeHash = ['', '#/'].includes(pathname) ? '#/home' : pathname
-  const path = normalizeHash.substring(2).split('/').filter(Boolean).join('/')
+function resolvePage(hash = window.location.hash) {
+  const path = getPath(hash).substring(2).split('/').filter(Boolean).join('/')
 
   return routes[path] ?? routes.notFound
 }
 
-export function onHashChange(rerender) {
+let currentPath = getPath()
+
+function onHashChange(rerender) {
   const hash = window.location.hash
+  const path = getPath(hash)
+
+  if (path === currentPath) {
+    rerender()
+    return
+  }
+
+  currentPath = path
   const pageRef = document.querySelector('.page-transition')
 
   startViewTransition(
