@@ -1,12 +1,22 @@
-import AboutPage from './about/index.jsx'
-import HomePage from './home/index.jsx'
+import { lazy } from 'webflyer'
 import NotFound from './not-found.jsx'
 
-const routes = { '/': HomePage, '/about': AboutPage }
+const routes = {
+  home: lazy(() => import('./home/index.jsx')),
+  about: lazy(() => import('./about/index.jsx'))
+}
+
+export function resolvePage(hash = window.location.hash) {
+  const [pathname] = hash.split('?')
+
+  const normalizeHash = ['', '#/'].includes(pathname) ? '#/home' : pathname
+  const path = normalizeHash.substring(2).split('/').filter(Boolean)
+
+  return routes[path] ?? NotFound
+}
 
 export default function Pages() {
-  const path = location.hash.slice(1) || '/'
-  const Page = routes[path] ?? NotFound
+  const Page = resolvePage()
 
   return (
     <>

@@ -44,6 +44,7 @@ if (ARG === 'build') {
     entrypoints: ['./src/index.html'],
     target: 'browser',
     minify: true,
+    splitting: true,
     env: 'PUBLIC_*',
     plugins: [plugins]
   })

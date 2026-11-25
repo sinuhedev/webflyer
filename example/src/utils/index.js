@@ -7,4 +7,16 @@ const env = Object.freeze({
   PUBLIC_API: process.env.PUBLIC_API
 })
 
-export { env }
+async function startViewTransition(fun = () => {}, ref, animation) {
+  if (!document.startViewTransition || !animation || !ref) return fun()
+
+  ref.style.viewTransitionName = animation
+
+  try {
+    await document.startViewTransition(fun).finished
+  } finally {
+    ref.style.viewTransitionName = ''
+  }
+}
+
+export { env, startViewTransition }

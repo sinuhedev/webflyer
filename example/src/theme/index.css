@@ -1,3 +1,5 @@
+@import "./utils/view-transition.css";
+
 body {
   background-color: #242932;
   color: gray;

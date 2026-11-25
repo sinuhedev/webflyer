@@ -1,8 +1,23 @@
 import { effect } from 'webflyer'
-import Pages from './pages/index.jsx'
+import Pages, { resolvePage } from './pages/index.jsx'
+import { env, startViewTransition } from './utils'
+
+const root = document.getElementById('root')
 
 const rerender = effect(() => {
-  document.getElementById('root').replaceChildren(<Pages />)
+  root.replaceChildren(<Pages />)
 })
 
-window.addEventListener('hashchange', rerender)
+window.addEventListener('hashchange', () => {
+  const hash = window.location.hash
+
+  startViewTransition(async () => {
+    if (hash !== window.location.hash) return
+
+    await resolvePage(hash).preload?.()
+
+    if (hash !== window.location.hash) return
+
+    rerender()
+  }, root, env.VIEW_TRANSITION_NAME)
+})
