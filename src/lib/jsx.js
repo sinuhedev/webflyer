@@ -1,13 +1,27 @@
 import { effect, isSignal } from "./signals.js";
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+const EVENTS = Symbol("events");
+const TAG = Symbol("tag");
+
 export function h(tag, props, ...children) {
 	if (typeof tag === "function") return tag({ ...props, children });
 
-	const el = document.createElement(tag);
+	const el =
+		tag === "svg"
+			? document.createElementNS(SVG_NS, tag)
+			: document.createElement(tag);
+
+	el[TAG] = tag;
+
 	for (const [k, v] of Object.entries(props ?? {})) {
-		if (k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(), v);
-		else el.setAttribute(k, v);
+		if (k.startsWith("on")) {
+			const type = k.slice(2).toLowerCase();
+			el.addEventListener(type, v);
+			(el[EVENTS] ??= []).push([type, v]);
+		} else el.setAttribute(k, v);
 	}
+
 	append(el, children);
 	return el;
 }
@@ -25,8 +39,36 @@ function append(parent, children) {
 			continue;
 		}
 
-		parent.append(c instanceof Node ? c : document.createTextNode(String(c)));
+		if (c instanceof DocumentFragment) {
+			append(parent, [...c.childNodes]);
+			continue;
+		}
+
+		if (c instanceof Node) {
+			parent.append(inSvgNamespace(c, parent));
+		} else {
+			parent.append(document.createTextNode(String(c)));
+		}
 	}
+}
+
+function inSvgNamespace(node, parent) {
+	if (parent.namespaceURI !== SVG_NS) return node;
+	if (parent.localName === "foreignObject") return node;
+	if (node.nodeType !== 1 || node.namespaceURI === SVG_NS) return node;
+
+	const el = document.createElementNS(SVG_NS, node[TAG] ?? node.localName);
+
+	for (const { name, value } of [...node.attributes]) {
+		el.setAttribute(name, value);
+	}
+
+	for (const [type, listener] of node[EVENTS] ?? []) {
+		el.addEventListener(type, listener);
+	}
+
+	append(el, [...node.childNodes]);
+	return el;
 }
 
 export const Fragment = (props) => {

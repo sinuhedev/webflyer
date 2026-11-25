@@ -8,7 +8,7 @@ const rerender = effect(() => {
   root.replaceChildren(<Pages />)
 })
 
-window.addEventListener('hashchange', () => {
+function onHashChange() {
   const hash = window.location.hash
 
   startViewTransition(async () => {
@@ -20,4 +20,15 @@ window.addEventListener('hashchange', () => {
 
     rerender()
   }, root, env.VIEW_TRANSITION_NAME)
-})
+}
+
+window.addEventListener('hashchange', onHashChange)
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    rerender.dispose()
+    window.removeEventListener('hashchange', onHashChange)
+  })
+
+  import.meta.hot.accept()
+}

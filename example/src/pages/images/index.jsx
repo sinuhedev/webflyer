@@ -1,6 +1,7 @@
-// import imageSvg from 'assets/img/image.svg'
+import imageSvg from 'assets/img/image.svg'
 import image from 'assets/img/image.webp'
-import { CssImg } from 'components'
+import { CssImg, SvgCss } from 'components'
+import { Svg } from 'webflyer'
 
 export default function ImagesPage() {
   return (
@@ -15,11 +16,10 @@ export default function ImagesPage() {
       <br />
       <br />
       <p>svg</p>
-      {/* <Svg src={imageSvg} width="64" /> */}
+      <Svg src={imageSvg} width="64" />
 
       <br />
-      <br />
-      {/* <SvgCss /> */}
+      <SvgCss />
     </section>
   )
 }
