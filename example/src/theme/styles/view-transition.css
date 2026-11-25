@@ -2,6 +2,10 @@
   view-transition-name: none;
 }
 
+.page-transition {
+  view-transition-name: fade;
+}
+
 /* fade */
 
 @keyframes fade-in {

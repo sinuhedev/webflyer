@@ -1,4 +1,5 @@
-import { lazy } from 'webflyer'
+import { env, startViewTransition } from 'utils'
+import { Link, lazy } from 'webflyer'
 
 const routes = {
   home: lazy(() => import('./home/index.jsx')),
@@ -23,7 +24,33 @@ export function resolvePage(hash = window.location.hash) {
   return routes[path] ?? routes.notFound
 }
 
+export function onHashChange(rerender) {
+  const hash = window.location.hash
+  const pageRef = document.querySelector('.page-transition')
+
+  startViewTransition(
+    async () => {
+      if (hash !== window.location.hash) return
+
+      await resolvePage(hash).preload?.()
+
+      if (hash !== window.location.hash) return
+
+      rerender()
+    },
+    pageRef,
+    env.VIEW_TRANSITION_NAME
+  )
+}
+
+export function listenHashChange(rerender) {
+  window.addEventListener('hashchange', () => onHashChange(rerender))
+}
+
 export default function Pages() {
+  const [, search = ''] = window.location.hash.split('?')
+  const queryString = Object.fromEntries(new URLSearchParams(search))
+
   const Page = resolvePage()
 
   return (
@@ -46,13 +73,13 @@ export default function Pages() {
         <a href="#/mockapi" class="mr-2">
           /mockapi
         </a>
-        <a
+        <Link
           href="#/search-params"
           value={{ id: 1, user: 'Sinuhe' }}
           class="mr-2"
         >
           /search-params
-        </a>
+        </Link>
         <a href="#/subpage/hello" class="mr-2">
           /subpage/hello
         </a>
@@ -73,7 +100,9 @@ export default function Pages() {
         </a>
       </aside>
 
-      <Page />
+      <main class="page-transition">
+        <Page qs={queryString} />
+      </main>
     </>
   )
 }
