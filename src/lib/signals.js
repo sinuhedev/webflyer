@@ -15,64 +15,6 @@ const isPlainObject = (value) => {
 
 const isReactive = (value) => Array.isArray(value) || isPlainObject(value)
 
-export function isSignal(value) {
-  return typeof value === 'object' && value !== null && value[SIGNAL] === true
-}
-
-export function effect(fn) {
-  const deps = new Set()
-  const children = new Set()
-  let disposed = false
-
-  const computation = {
-    run,
-    deps,
-    children,
-
-    dispose() {
-      if (disposed) return
-      disposed = true
-
-      for (const subscribers of deps) subscribers.delete(computation)
-      deps.clear()
-
-      for (const child of [...children]) child.dispose()
-      children.clear()
-    }
-  }
-
-  function run() {
-    if (disposed) return
-
-    beginPass()
-
-    for (const subscribers of deps) subscribers.delete(computation)
-    deps.clear()
-
-    for (const child of [...children]) child.dispose()
-    children.clear()
-
-    const previous = activeEffect
-    activeEffect = computation
-    try {
-      fn()
-    } finally {
-      activeEffect = previous
-      endPass()
-    }
-  }
-
-  run.dispose = () => computation.dispose()
-
-  if (activeEffect) activeEffect.children.add(computation)
-  run()
-  return run
-}
-
-export function signal(initial) {
-  return useHook(() => createSignal(initial))
-}
-
 function createSignal(initial) {
   const subscribers = new Set()
   const proxies = new WeakMap()
@@ -89,7 +31,8 @@ function createSignal(initial) {
   }
 
   const wrap = (value) => {
-    if (!isReactive(value) || isSignal(value) || wrapped.has(value)) return value
+    if (!isReactive(value) || isSignal(value) || wrapped.has(value))
+      return value
 
     let proxy = proxies.get(value)
     if (proxy) return proxy
@@ -145,6 +88,63 @@ function createSignal(initial) {
       return String(value)
     }
   }
+}
+
+export function isSignal(value) {
+  return typeof value === 'object' && value !== null && value[SIGNAL] === true
+}
+export function signal(initial) {
+  return useHook(() => createSignal(initial))
+}
+
+export function effect(fn) {
+  const deps = new Set()
+  const children = new Set()
+  let disposed = false
+
+  const computation = {
+    run,
+    deps,
+    children,
+
+    dispose() {
+      if (disposed) return
+      disposed = true
+
+      for (const subscribers of deps) subscribers.delete(computation)
+      deps.clear()
+
+      for (const child of [...children]) child.dispose()
+      children.clear()
+    }
+  }
+
+  function run() {
+    if (disposed) return
+
+    beginPass()
+
+    for (const subscribers of deps) subscribers.delete(computation)
+    deps.clear()
+
+    for (const child of [...children]) child.dispose()
+    children.clear()
+
+    const previous = activeEffect
+    activeEffect = computation
+    try {
+      fn()
+    } finally {
+      activeEffect = previous
+      endPass()
+    }
+  }
+
+  run.dispose = () => computation.dispose()
+
+  if (activeEffect) activeEffect.children.add(computation)
+  run()
+  return run
 }
 
 export function computed(fn) {
