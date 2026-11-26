@@ -74,16 +74,12 @@ export function useHook(factory) {
   return hooks[index].value
 }
 
-export function useRef(initialValue) {
-  return useHook(() => ({ current: initialValue }))
-}
-
 export function createContext(defaultValue) {
   function Context(props) {
     const value = 'value' in props ? props.value : props
     const isJsx = currentComponent?.component === Context
     const target = isJsx
-      ? currentComponent.parent ?? currentComponent
+      ? (currentComponent.parent ?? currentComponent)
       : currentComponent
 
     if (target) target.contexts.set(Context, value)
