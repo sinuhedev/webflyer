@@ -43,8 +43,8 @@ function Link({ children, href, value, ...props }) {
   )
 }
 
-function Svg({ ref, src, width, height, ...props }) {
-  ref ??= useRef()
+function Svg({ src, width, height, ...props }) {
+  const ref = useRef()
 
   effect(() => {
     fetch(src)
