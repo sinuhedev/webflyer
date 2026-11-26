@@ -1,7 +1,7 @@
-// import { getVersion } from 'nextia'
+import { getVersion } from 'webflyer'
 
 const env = Object.freeze({
-  // VERSION: getVersion(),
+  VERSION: getVersion(),
   HOME_PAGE: '#/home',
   VIEW_TRANSITION_NAME: 'fade',
   PUBLIC_API: process.env.PUBLIC_API

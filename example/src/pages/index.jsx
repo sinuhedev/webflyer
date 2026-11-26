@@ -41,17 +41,23 @@ export default function Pages() {
         <a href="/" class="mr-2">
           /
         </a>
-        <a href="#/" class="mr-2">
-          /home
-        </a>
         <a href="#/env" class="mr-2">
           /env
         </a>
-        <a href="#/my-context" class="mr-2">
-          /my-context
+        <a href="#/" class="mr-2">
+          /home
+        </a>
+        <a href="#/icons" class="mr-2">
+          /icons
+        </a>
+        <a href="#/images" class="mr-2">
+          /images
         </a>
         <a href="#/mockapi" class="mr-2">
           /mockapi
+        </a>
+        <a href="#/my-context" class="mr-2">
+          /my-context
         </a>
         <Link
           href="#/search-params"
@@ -69,12 +75,7 @@ export default function Pages() {
         <a href="#/view-transition" class="mr-2">
           /view-transition
         </a>
-        <a href="#/images" class="mr-2">
-          /images
-        </a>
-        <a href="#/icons" class="mr-2">
-          /icons
-        </a>
+
         <a href="#/not-found" class="mr-2">
           Not Found
         </a>
