@@ -43,7 +43,7 @@ function Link({ children, href, value, ...props }) {
   )
 }
 
-export function Svg({ ref, src, width, height, ...props }) {
+function Svg({ ref, src, width, height, ...props }) {
   ref ??= useRef()
 
   effect(() => {
