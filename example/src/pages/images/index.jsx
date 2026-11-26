@@ -5,7 +5,7 @@ import { Svg } from 'webflyer'
 
 export default function ImagesPage() {
   return (
-    <section class="m-2">
+    <section className="m-2">
       <br />
       <CssImg />
 

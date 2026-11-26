@@ -46,48 +46,48 @@ export default function Pages() {
 
   return (
     <>
-      <header style="display: flex; gap: 20px; margin: 20px "></header>
+      <header style={{ display: 'flex', gap: '20px', margin: '20px' }}></header>
 
-      <aside class="m-2">
-        <a href="/" class="mr-2">
+      <aside className="m-2">
+        <a href="/" className="mr-2">
           /
         </a>
-        <a href="#/env" class="mr-2">
+        <a href="#/env" className="mr-2">
           /env
         </a>
-        <a href="#/" class="mr-2">
+        <a href="#/" className="mr-2">
           /home
         </a>
-        <a href="#/icons" class="mr-2">
+        <a href="#/icons" className="mr-2">
           /icons
         </a>
-        <a href="#/images" class="mr-2">
+        <a href="#/images" className="mr-2">
           /images
         </a>
-        <a href="#/mockapi" class="mr-2">
+        <a href="#/mockapi" className="mr-2">
           /mockapi
         </a>
-        <a href="#/my-context" class="mr-2">
+        <a href="#/my-context" className="mr-2">
           /my-context
         </a>
         <Link
           href="#/search-params"
           value={{ id: 1, user: 'Sinuhe' }}
-          class="mr-2"
+          className="mr-2"
         >
           /search-params
         </Link>
-        <a href="#/subpage/hello" class="mr-2">
+        <a href="#/subpage/hello" className="mr-2">
           /subpage/hello
         </a>
-        <a href="#/translate" class="mr-2">
+        <a href="#/translate" className="mr-2">
           /translate
         </a>
-        <a href="#/view-transition" class="mr-2">
+        <a href="#/view-transition" className="mr-2">
           /view-transition
         </a>
 
-        <a href="#/not-found" class="mr-2">
+        <a href="#/not-found" className="mr-2">
           Not Found
         </a>
       </aside>
