@@ -11,8 +11,8 @@ export default function EnvPage() {
       <br />
       <br />
 
-      <div style={{ display: 'flex' }}>
-        <pre style={{ margin: '0 50px 0 50px' }}>
+      <div style=" display: flex">
+        <pre style="margin: 0 50px 0 50px ">
           env = {JSON.stringify(env, undefined, 2)}
         </pre>
       </div>

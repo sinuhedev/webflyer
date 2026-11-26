@@ -1,3 +1,3 @@
-export default function HelloPage() {
-  return <h1>HelloPage</h1>
+export default function SubpageHelloPage() {
+  return <section>/subpage/hello</section>
 }
