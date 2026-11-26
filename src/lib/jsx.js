@@ -1,8 +1,16 @@
+import { enterComponent, exitComponent } from './hooks.js'
+
 function h(tag, props, ...children) {
   props ??= {}
 
   if (typeof tag === 'function') {
-    return tag({ ...props, children })
+    const previous = enterComponent(tag)
+
+    try {
+      return tag({ ...props, children })
+    } finally {
+      exitComponent(previous)
+    }
   }
 
   const el = document.createElement(tag)

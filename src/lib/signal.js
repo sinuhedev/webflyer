@@ -1,13 +1,23 @@
+import { beginPass, endPass, useHook } from './hooks.js'
+
 let current = null
 
 function cleanup(run) {
   for (const subs of run.deps) subs.delete(run)
   run.deps.clear()
-  if (typeof run.dispose === 'function') run.dispose()
-  run.dispose = undefined
+
+  if (typeof run.cleanup === 'function') {
+    const cleanupFn = run.cleanup
+    run.cleanup = undefined
+    cleanupFn()
+  }
 }
 
 export function signal(initial) {
+  return useHook(() => createSignal(initial))
+}
+
+function createSignal(initial) {
   let value = initial
   const subs = new Set()
 
@@ -26,6 +36,9 @@ export function signal(initial) {
     },
     peek() {
       return value
+    },
+    toString() {
+      return String(value)
     }
   }
 }
@@ -33,28 +46,38 @@ export function signal(initial) {
 export function effect(fn) {
   const run = () => {
     cleanup(run)
+
+    beginPass()
+
     const prev = current
     current = run
     try {
-      run.dispose = fn()
+      run.cleanup = fn()
     } finally {
       current = prev
+      endPass()
     }
   }
+
   run.deps = new Set()
+  run.dispose = () => cleanup(run)
   run()
-  return () => cleanup(run)
+  return run
 }
 
 export function computed(fn) {
-  const s = signal()
-  effect(() => {
-    s.value = fn()
+  return useHook(() => {
+    const out = createSignal()
+
+    effect(() => {
+      out.value = fn()
+    })
+
+    return {
+      get value() {
+        return out.value
+      },
+      peek: out.peek
+    }
   })
-  return {
-    get value() {
-      return s.value
-    },
-    peek: s.peek
-  }
 }
