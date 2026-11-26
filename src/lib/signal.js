@@ -13,15 +13,46 @@ function cleanup(run) {
   }
 }
 
-export function signal(initial) {
-  return useHook(() => createSignal(initial))
+function isJson(value) {
+  if (value === null || typeof value !== 'object') return false
+  if (Array.isArray(value)) return true
+
+  const proto = Object.getPrototypeOf(value)
+  return proto === Object.prototype || proto === null
+}
+
+function freeze(value) {
+  if (!isJson(value) || Object.isFrozen(value)) return value
+
+  Object.freeze(value)
+  for (const key of Object.keys(value)) freeze(value[key])
+  return value
+}
+
+function immutable(value) {
+  if (!isJson(value)) return value
+  return freeze(JSON.parse(JSON.stringify(value)))
+}
+
+function same(a, b) {
+  if (Object.is(a, b)) return true
+  if (!isJson(a) || !isJson(b)) return false
+  return JSON.stringify(a) === JSON.stringify(b)
 }
 
 function createSignal(initial) {
-  let value = initial
+  let value = immutable(initial)
   const subs = new Set()
 
-  return {
+  function setValue(next) {
+    const prepared = immutable(typeof next === 'function' ? next(value) : next)
+    if (same(prepared, value)) return
+
+    value = prepared
+    for (const run of [...subs]) run()
+  }
+
+  const signal = {
     get value() {
       if (current) {
         subs.add(current)
@@ -30,17 +61,28 @@ function createSignal(initial) {
       return value
     },
     set value(next) {
-      if (Object.is(next, value)) return
-      value = next
-      for (const run of [...subs]) run()
+      setValue(next)
     },
     peek() {
       return value
     },
     toString() {
       return String(value)
+    },
+    toJSON() {
+      return value
+    },
+    *[Symbol.iterator]() {
+      yield signal.value
+      yield setValue
     }
   }
+
+  return signal
+}
+
+export function signal(initial) {
+  return useHook(() => createSignal(initial))
 }
 
 export function effect(fn) {
