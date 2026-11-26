@@ -1,57 +1,26 @@
-const cache = new Map()
+import { useRef } from './hooks'
+import { effect } from './signal'
 
-function load(src) {
-  if (!cache.has(src)) {
-    cache.set(
-      src,
-      fetch(src)
-        .then((response) => {
-          if (!response.ok) throw new Error(`Svg: ${response.status} ${src}`)
-          return response.text()
-        })
-        .then(
-          (text) =>
-            new DOMParser().parseFromString(text, 'image/svg+xml')
-              .documentElement
-        )
-        .catch((error) => {
-          cache.delete(src)
-          throw error
-        })
-    )
-  }
+export function Svg({ ref, src, width, height, ...props }) {
+  ref ??= useRef()
 
-  return cache.get(src)
-}
+  effect(() => {
+    fetch(src)
+      .then((r) => r.text())
+      .then((text) => {
+        const svg = new DOMParser().parseFromString(
+          text,
+          'image/svg+xml'
+        ).documentElement
 
-export function Svg({ ref, src, width, height, children, ...props }) {
-  const attrs = {}
-
-  if (width != null) attrs.width = width
-  if (width != null || height != null) attrs.height = height ?? width
-
-  const el = (
-    <svg {...attrs} {...props}>
-      {children}
-    </svg>
-  )
-
-  if (typeof ref === 'function') ref(el)
-  else if (ref) ref.current = el
-
-  load(src)
-    .then((svg) => {
-      const source = svg.cloneNode(true)
-
-      for (const { name, value } of source.attributes) {
-        if (name !== 'width' && name !== 'height') {
-          el.setAttribute(name, value)
+        for (const { name, value } of svg.attributes) {
+          if (name !== 'width' && name !== 'height')
+            ref.current.setAttribute(name, value)
         }
-      }
 
-      el.replaceChildren(...source.children)
-    })
-    .catch((error) => console.error(error))
+        ref.current.replaceChildren(...svg.children)
+      })
+  }, [src, ref])
 
-  return el
+  return <svg ref={ref} width={width} height={height ?? width} {...props} />
 }

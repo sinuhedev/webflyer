@@ -69,3 +69,7 @@ export function useHook(factory) {
 
   return hooks[index].value
 }
+
+export function useRef(initialValue) {
+  return useHook(() => ({ current: initialValue }))
+}
