@@ -4,10 +4,6 @@ import { effect, signal } from 'webflyer'
 export default function HomePage() {
   const state = signal({ data: 0 })
 
-  effect(() => {
-    console.info(state.value)
-  })
-
   return (
     <>
       <h1>Hello, World!</h1>

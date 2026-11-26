@@ -1,6 +1,10 @@
-import { Link } from 'webflyer'
+import { effect, Link } from 'webflyer'
 
 export default function SearchParamsPage({ qs }) {
+  effect(() => {
+    console.info(qs)
+  })
+
   return (
     <section>
       <br />
