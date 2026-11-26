@@ -1,4 +1,3 @@
-import { env, startViewTransition } from 'utils'
 import { Link, lazy } from 'webflyer'
 
 const routes = {
@@ -15,55 +14,24 @@ const routes = {
   notFound: lazy(() => import(`./not-found.jsx`))
 }
 
-function getPath(hash = window.location.hash) {
-  const [pathname] = hash.split('?')
-  return ['', '#/'].includes(pathname) ? '#/home' : pathname
-}
+function getLocation() {
+  const [pathname, search = ''] = window.location.hash.split('?')
 
-function resolvePage(hash = window.location.hash) {
-  const path = getPath(hash).substring(2).split('/').filter(Boolean).join('/')
+  const queryString = Object.fromEntries(new URLSearchParams(search))
 
-  return routes[path] ?? routes.notFound
-}
+  let path = ['', '#/'].includes(pathname) ? '#/home' : pathname
+  path = path.substring(2).split('/').filter(Boolean).join('/')
 
-let currentPath = getPath()
-
-function onHashChange(rerender) {
-  const hash = window.location.hash
-  const path = getPath(hash)
-
-  if (path === currentPath) {
-    rerender()
-    return
+  return {
+    queryString,
+    path
   }
-
-  currentPath = path
-  const pageRef = document.querySelector('.page-transition')
-
-  startViewTransition(
-    async () => {
-      if (hash !== window.location.hash) return
-
-      await resolvePage(hash).preload?.()
-
-      if (hash !== window.location.hash) return
-
-      rerender()
-    },
-    pageRef,
-    env.VIEW_TRANSITION_NAME
-  )
-}
-
-export function listenHashChange(rerender) {
-  window.addEventListener('hashchange', () => onHashChange(rerender))
 }
 
 export default function Pages() {
-  const [, search = ''] = window.location.hash.split('?')
-  const queryString = Object.fromEntries(new URLSearchParams(search))
+  const { path, queryString } = getLocation()
 
-  const Page = resolvePage()
+  const Page = routes[path] ?? routes.notFound
 
   return (
     <>
@@ -112,9 +80,7 @@ export default function Pages() {
         </a>
       </aside>
 
-      <main class="page-transition">
-        <Page qs={queryString} />
-      </main>
+      <Page qs={queryString} />
     </>
   )
 }
