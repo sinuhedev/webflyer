@@ -1,3 +1,4 @@
+import { enterComponent, exitComponent } from "./hooks.js";
 import { effect, isSignal } from "./signals.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -5,7 +6,15 @@ const EVENTS = Symbol("events");
 const TAG = Symbol("tag");
 
 export function h(tag, props, ...children) {
-	if (typeof tag === "function") return tag({ ...props, children });
+	if (typeof tag === "function") {
+		const token = enterComponent(tag);
+
+		try {
+			return tag({ ...props, children });
+		} finally {
+			exitComponent(token);
+		}
+	}
 
 	const el =
 		tag === "svg"

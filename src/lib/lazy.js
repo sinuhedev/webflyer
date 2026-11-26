@@ -1,3 +1,4 @@
+import { enterComponent, exitComponent } from './hooks.js'
 import { signal } from './signals.js'
 
 /**
@@ -39,7 +40,15 @@ export function lazy(loader) {
   function Lazy(props) {
     const component = Page.value
 
-    if (component) return component(props)
+    if (component) {
+      const token = enterComponent(component)
+
+      try {
+        return component(props)
+      } finally {
+        exitComponent(token)
+      }
+    }
 
     load()
     return null

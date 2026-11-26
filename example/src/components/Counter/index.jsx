@@ -1,11 +1,5 @@
-import { signal } from 'webflyer'
+import { Button } from 'components'
 
-export default function Counter() {
-  const count = signal(0)
-
-  return (
-    <button type="button" onClick={() => count.value++}>
-      Clicks: {count}
-    </button>
-  )
+export default function Counter({ value, onClick = () => {} }) {
+  return <Button onClick={onClick}>Clicks: {value}</Button>
 }
