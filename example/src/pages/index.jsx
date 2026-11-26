@@ -1,4 +1,5 @@
-import { Link } from 'webflyer'
+import { Button } from 'components'
+import { Link, signal } from 'webflyer'
 import EnvPage from './env/index.jsx'
 import HomePage from './home/index.jsx'
 import IconsPage from './icons/index.jsx'
@@ -42,11 +43,28 @@ function getLocation() {
 export default function Pages() {
   const { path, queryString } = getLocation()
 
+  const state = signal({
+    loading: false,
+    num: 2087
+  })
+
   const Page = routes[path] ?? routes.notFound
 
   return (
     <>
-      <header style={{ display: 'flex', gap: '20px', margin: '20px' }}></header>
+      <header
+        style={{
+          display: 'flex',
+          alignItems: 'baseline',
+          gap: '20px',
+          margin: '20px'
+        }}
+      >
+        <Button onClick={() => state.value.num++}>Increment</Button>
+        <Button onClick={() => state.value.num--}>Decrement</Button>
+
+        <span style={{ margin: '20px' }}>{state.value.num} </span>
+      </header>
 
       <aside className="m-2">
         <a href="/" className="mr-2">
@@ -92,7 +110,7 @@ export default function Pages() {
         </a>
       </aside>
 
-      <Page qs={queryString} />
+      <Page qs={queryString} context={state} />
     </>
   )
 }

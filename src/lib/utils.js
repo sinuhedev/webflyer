@@ -1,4 +1,4 @@
-import { createRef } from './hooks'
+import { useRef } from './hooks'
 import { effect } from './signal'
 
 function getVersion() {
@@ -44,7 +44,7 @@ function Link({ children, href, value, ...props }) {
 }
 
 function Svg({ src, width, height, ...props }) {
-  const ref = createRef()
+  const ref = useRef()
 
   effect(() => {
     fetch(src)

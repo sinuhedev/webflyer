@@ -133,7 +133,7 @@ export function signal(initial) {
   return useHook(() => createSignal(initial))
 }
 
-export function effect(fn) {
+function createEffect(fn, immediate = true) {
   const run = () => {
     cleanup(run)
 
@@ -151,8 +151,26 @@ export function effect(fn) {
 
   run.deps = new Set()
   run.dispose = () => cleanup(run)
-  run()
+  if (immediate) run()
   return run
+}
+
+export function effect(fn) {
+  return createEffect(fn)
+}
+
+export function useEffect(fn) {
+  const holder = useHook(() => ({ fn, run: null, started: false }))
+
+  holder.fn = fn
+  holder.run ??= createEffect(() => holder.fn(), false)
+
+  if (!holder.started) {
+    holder.started = true
+    queueMicrotask(holder.run)
+  }
+
+  return holder.run
 }
 
 export function computed(fn) {
