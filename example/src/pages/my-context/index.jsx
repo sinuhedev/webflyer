@@ -1,7 +1,9 @@
 import { Button } from 'components'
-import { useEffect } from 'webflyer'
+import { useCx, useEffect } from 'webflyer'
 
-export default function MyContextPage({ context }) {
+export default function MyContextPage() {
+  const { context } = useCx()
+
   useEffect(() => {
     context.value = { ...context.peek(), num: 200 }
   })

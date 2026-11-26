@@ -1,5 +1,5 @@
 import { Button } from 'components'
-import { Link, signal } from 'webflyer'
+import { context, Link, signal } from 'webflyer'
 import EnvPage from './env/index.jsx'
 import HomePage from './home/index.jsx'
 import IconsPage from './icons/index.jsx'
@@ -47,6 +47,8 @@ export default function Pages() {
     loading: false,
     num: 2087
   })
+
+  context({ context: state })
 
   const Page = routes[path] ?? routes.notFound
 
@@ -110,7 +112,7 @@ export default function Pages() {
         </a>
       </aside>
 
-      <Page qs={queryString} context={state} />
+      <Page qs={queryString} />
     </>
   )
 }

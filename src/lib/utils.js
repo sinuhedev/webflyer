@@ -1,4 +1,4 @@
-import { useRef } from './hooks'
+import { createContext, useContext, useRef } from './hooks'
 import { effect } from './signal'
 
 function getVersion() {
@@ -67,4 +67,12 @@ function Svg({ src, width, height, ...props }) {
   return <svg ref={ref} width={width} height={height ?? width} {...props} />
 }
 
-export { css, getVersion, Link, Svg }
+const context = createContext()
+
+function useCx() {
+  const cx = useContext(context)
+
+  return cx
+}
+
+export { context, css, getVersion, Link, Svg, useCx }
