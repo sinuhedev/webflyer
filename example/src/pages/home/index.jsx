@@ -1,4 +1,4 @@
-import { Button, Counter } from '../../components'
+import { Button, Counter } from 'components'
 
 export default function HomePage() {
   return (
