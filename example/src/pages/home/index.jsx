@@ -5,8 +5,8 @@ export default function HomePage() {
   const state = signal({ data: 0 })
 
   effect(() => {
-    console.info(state)
-  }, [state])
+    console.info(state.value)
+  })
 
   return (
     <>

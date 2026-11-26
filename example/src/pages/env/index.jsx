@@ -4,7 +4,7 @@ import { effect } from 'webflyer'
 export default function EnvPage() {
   effect(() => {
     console.log('env:', env)
-  }, [])
+  })
 
   return (
     <section>
