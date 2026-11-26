@@ -1,17 +1,28 @@
-import { Link, lazy } from 'webflyer'
+import { Link } from 'webflyer'
+import EnvPage from './env/index.jsx'
+import HomePage from './home/index.jsx'
+import IconsPage from './icons/index.jsx'
+import ImagesPage from './images/index.jsx'
+import MockApiPage from './mockapi/index.jsx'
+import MyContextPage from './my-context/index.jsx'
+import NotFoundPage from './not-found.jsx'
+import SearchParamsPage from './search-params/index.jsx'
+import SubpageHelloPage from './subpage/hello/index.jsx'
+import TranslatePage from './translate/index.jsx'
+import ViewTransitionPage from './view-transition/index.jsx'
 
 const routes = {
-  home: lazy(() => import('./home/index.jsx')),
-  env: lazy(() => import('./env/index.jsx')),
-  icons: lazy(() => import('./icons/index.jsx')),
-  images: lazy(() => import('./images/index.jsx')),
-  mockapi: lazy(() => import('./mockapi/index.jsx')),
-  'my-context': lazy(() => import('./my-context/index.jsx')),
-  'search-params': lazy(() => import('./search-params/index.jsx')),
-  'subpage/hello': lazy(() => import('./subpage/hello/index.jsx')),
-  translate: lazy(() => import('./translate/index.jsx')),
-  'view-transition': lazy(() => import('./view-transition/index.jsx')),
-  notFound: lazy(() => import(`./not-found.jsx`))
+  home: HomePage,
+  env: EnvPage,
+  icons: IconsPage,
+  images: ImagesPage,
+  mockapi: MockApiPage,
+  'my-context': MyContextPage,
+  'search-params': SearchParamsPage,
+  'subpage/hello': SubpageHelloPage,
+  translate: TranslatePage,
+  'view-transition': ViewTransitionPage,
+  notFound: NotFoundPage
 }
 
 function getLocation() {
